@@ -97,6 +97,16 @@ All sizes: [`europe/ipe.csv`](europe/ipe.csv)
 American W, S, C, MC, L and HSS shapes are not included here because the AISC Shapes Database has
 no redistribution licence; download it from AISC (AISC Shapes Database v16.0).
 
+## Corrections
+
+- **2026-12-12**: the radii of gyration of 11 Indian sections were 10 times too small in earlier
+  copies of this dataset. IS 808:2021 heads the column in mm but prints these rows in cm, and they
+  were converted once too often. Corrected: `ry_cm` of ISMC 250
+  (heavy, 34.2 and 38.1 kg/m), ISMC 300 (36.3, 41.5 and 46.2 kg/m), ISMC 350 and ISMC 400;
+  `rx_cm` and `ry_cm` of ISWB 500, ISWB 550 and ISWB 600 (133.7 and 145.06 kg/m). Example:
+  ISMC 300 `ry_cm` is 2.59, not 0.259. If you used those values for slenderness or buckling
+  checks, repeat them. Masses, dimensions, areas, second moments and section moduli are unchanged.
+
 ## Licence and attribution
 
 See [LICENSE.md](LICENSE.md): different folders carry their sources' licences.
